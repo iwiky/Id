@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Câu lạc bộ Ngoại khoá Trường THPT Nguyễn Đình Chiểu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <img src="img/logo.jpg" alt="Logo trường">
+            <span>CLB THPT Nguyễn Đình Chiểu</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html" class="active">Trang chủ</a>
+            <div class="dropdown">
+                <button type="button" class="dropdown-btn">
+                    Câu lạc bộ <span class="arrow-down">&#9662;</span>
+                </button>
+                <div class="dropdown-menu">
+                    <a href="clb-thethao.html">CLB Thể Thao</a>
+                    <a href="clb-amnhac.html">CLB Âm Nhạc</a>
+                    <a href="clb-tienganh.html">CLB Tiếng Anh</a>
+                </div>
+            </div>
+            <a href="ve-chung-toi.html">Về chúng tôi</a>
+            <a href="dang-ky.html" class="nav-register-btn active">Đăng ký &rarr;</a>
+    </nav>
+
+    <header class="header">
+        <div class="banner">
+            <h1>Câu lạc bộ Ngoại khoá Trường THPT Nguyễn Đình Chiểu</h1>
+            <p>Nơi kết nối đam mê và toả sáng tài năng</p>
+        </div>
+        <div class="slogan">
+            <div class="slogan-item">
+                <h3>Năng động</h3>
+                <p>Hoạt động năng nổ và hiệu quả</p>
+            </div>
+            <div class="slogan-item">
+                <h3>Đam mê</h3>
+                <p>Cháy hết mình trong các cuộc chơi</p>
+            </div>
+            <div class="slogan-item">
+                <h3>Toả sáng</h3>
+                <p>Giành những giải thưởng cao nhất</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="grid-text">
+            <h2>Học siêu - Chơi đỉnh</h2>
+            <p>Khám phá không gian hoạt động, kết nối đồng đội và lưu giữ thanh xuân.</p>
+        </div>
+        <div class="grid-img">
+            <img src="img/amnhac/bieudien.png" alt="Love 12A2 :D">
+        </div>
+        
+        <div class="grid-img">
+            <img src="img/clb-thethao.jpg" alt="CLB Thể thao">
+        </div>
+        <div class="grid-text">
+            <h2>CLB Thể thao</h2>
+            <p>Một nơi để các bạn trẻ thể hiện bản thân và rèn luyện sức khỏe.</p>
+            <a href="clb-thethao.html" class="btn-more">Khám phá thêm &rarr;</a>
+        </div>
+        
+        <div class="grid-text">
+            <h2>CLB Âm nhạc</h2>
+            <p>Nơi các bạn trẻ thỏa sức sáng tạo và thể hiện tài năng âm nhạc.</p>
+            <a href="clb-amnhac.html" class="btn-more">Khám phá thêm &rarr;</a>
+        </div>
+        <div class="grid-img">
+            <img src="img/clb-amnhac.png" alt="CLB Âm nhạc">
+        </div>
+
+         <div class="grid-img">
+            <img src="img/clb-tienganh.jpg" alt="CLB Tiếng Anh">
+        </div>
+        <div class="grid-text">
+            <h2>CLB Tiếng Anh</h2>
+            <p>Nơi các bạn trẻ rèn luyện kỹ năng tiếng Anh và khám phá thế giới.</p>
+            <a href="clb-tienganh.html" class="btn-more">Khám phá thêm &rarr;</a>
+        </div>
+    </main>
+
+    <!-- Thông tin liên hệ -->
+    <footer class="footer">
+        <p><strong>Liên hệ đăng ký:</strong> Văn phòng Đoàn trường THPT Nguyễn Đình Chiểu | Email:
+            clb@truongthptndc.edu.vn</p>
+        <p>&copy; 2026 Nhóm thực hiện bài tập Tin học 12.</p>
+    </footer>
+
+    <!-- Giới thiệu -->
+    <div id="intro-overlay">
+        <img src="img/logo.jpg" alt="Logo Trường" class="overlay-logo">
+
+        <div class="overlay-box">
+            <span class="overlay-tag"> Ngoại khóa học đường</span>
+            <h2>CÂU LẠC BỘ NGOẠI KHÓA</h2>
+            <p>Khám phá không gian hoạt động, kết nối đồng đội và lưu giữ thanh xuân.</p>
+            <button type="button" class="overlay-cta">Nhấn để vào trang</button>
+        </div>
+    </div>
+
+    <script>
+        <!-- Intro Overlay -->
+        const overlay = document.getElementById('intro-overlay');
+        const SeenOverlay = sessionStorage.getItem('seenOverlay');
+
+        if (SeenOverlay === 'true') {
+            overlay.style.display = 'none';
+            document.body.style.overflow = '';
+        } else {
+            document.body.style.overflow = 'hidden';
+        }
+
+        const enterBtn = document.querySelector('.overlay-cta');
+
+        enterBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sessionStorage.setItem('seenOverlay', 'true');
+            overlay.classList.add('fade-out');
+
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                document.body.style.overflow = '';
+            }, 400);
+        });
+
+        <!-- Dropdown Menu -->
+        const dropBtn = document.querySelector('.dropdown-btn');
+        const dropMenu = document.querySelector('.dropdown-menu');
+
+        dropBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropMenu.classList.toggle('show');
+            dropBtn.classList.toggle('open');
+        });
+
+        window.addEventListener('click', () => {
+            dropMenu.classList.remove('show');
+            dropBtn.classList.remove('open');
+        });
+    </script>
+</body>
+
+</html>
